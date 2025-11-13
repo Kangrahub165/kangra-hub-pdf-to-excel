@@ -1,0 +1,108 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="main-layout">
+    <!-- Left Side - Illustration/Info -->
+    <div class="left-panel">
+        <div class="brand-section">
+            <h1 class="brand-name">Kangra Hub</h1>
+            <p class="brand-tagline">Transform PDF tables into Excel with precision</p>
+        </div>
+        
+        <div class="features">
+            <div class="feature-item">
+                <div class="feature-icon">📊</div>
+                <div class="feature-text">
+                    <h3>Preserves Layout</h3>
+                    <p>Maintains table borders, alignment, and column widths</p>
+                </div>
+            </div>
+            
+            <div class="feature-item">
+                <div class="feature-icon">📅</div>
+                <div class="feature-text">
+                    <h3>Smart Data Types</h3>
+                    <p>Converts dates and numbers to proper Excel formats</p>
+                </div>
+            </div>
+            
+            <div class="feature-item">
+                <div class="feature-icon">📄</div>
+                <div class="feature-text">
+                    <h3>Multi-Page Support</h3>
+                    <p>Processes multiple tables across all pages</p>
+                </div>
+            </div>
+            
+            <div class="feature-item">
+                <div class="feature-icon">⚡</div>
+                <div class="feature-text">
+                    <h3>Fast & Secure</h3>
+                    <p>Quick processing with automatic file cleanup</p>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Right Side - Upload Card -->
+    <div class="right-panel">
+        <div class="upload-card">
+            <h2 class="card-title">Upload Your PDF</h2>
+            <p class="card-subtitle">Convert PDF tables to Excel in seconds</p>
+            
+            <!-- Upload Area -->
+            <div id="uploadArea" class="upload-area">
+                <div class="upload-icon">📎</div>
+                <p class="upload-text">Drag & drop your PDF here</p>
+                <p class="upload-or">or</p>
+                <button type="button" class="browse-button" onclick="document.getElementById('fileInput').click()">Browse Files</button>
+                <input type="file" id="fileInput" accept=".pdf" style="display: none;">
+                <p class="upload-limit">Maximum file size: 10 MB</p>
+            </div>
+            
+            <!-- File Details (Hidden Initially) -->
+            <div id="fileDetails" class="file-details" style="display: none;">
+                <div class="file-info">
+                    <div class="file-icon">📄</div>
+                    <div class="file-meta">
+                        <p class="file-name" id="fileName"></p>
+                        <p class="file-size" id="fileSize"></p>
+                    </div>
+                    <button type="button" class="remove-button" id="removeFile">✕</button>
+                </div>
+            </div>
+            
+            <!-- Progress Bar (Hidden Initially) -->
+            <div id="progressSection" class="progress-section" style="display: none;">
+                <div class="progress-bar">
+                    <div class="progress-fill" id="progressFill"></div>
+                </div>
+                <p class="progress-text" id="progressText">Processing your PDF...</p>
+            </div>
+            
+            <!-- Error Message (Hidden Initially) -->
+            <div id="errorSection" class="error-section" style="display: none;">
+                <div class="error-icon">⚠️</div>
+                <p class="error-message" id="errorMessage"></p>
+                <button type="button" class="retry-button" id="retryButton">Try Again</button>
+            </div>
+            
+            <!-- Success Section (Hidden Initially) -->
+            <div id="successSection" class="success-section" style="display: none;">
+                <div class="success-icon">✓</div>
+                <h3 class="success-title">Conversion Complete!</h3>
+                <p class="success-message" id="successMessage"></p>
+                <div class="success-details">
+                    <p id="tablesCount"></p>
+                    <p id="excelFilename"></p>
+                </div>
+                <a href="#" id="downloadLink" class="download-button">Download Excel File</a>
+                <button type="button" class="new-conversion-button" id="newConversion">Convert Another PDF</button>
+            </div>
+            
+            <!-- Upload Button -->
+            <button type="button" id="uploadButton" class="upload-button" style="display: none;">Convert to Excel</button>
+        </div>
+    </div>
+</div>
+{% endblock %}
